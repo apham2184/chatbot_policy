@@ -1,12 +1,12 @@
-# RAG Website Chatbot
+# RAG Chatbot - Presight.io Privacy Policy
 
-A Flask-based web application that allows you to ask questions about the text content of any website. It works by scraping the website, creating semantic embeddings using `sentence-transformers`, and generating accurate responses using Google's **Gemini AI** model (RAG architecture).
+A Flask-based web application that allows you to ask questions about the Presight.io Privacy Policy. It works by scraping the privacy policy page, creating semantic embeddings using `sentence-transformers`, and generating accurate responses using Google's **Gemini AI** model (RAG architecture).
 
 ## ✨ Features
 
-- **Dynamic Web Scraping:** Input any URL; the app extracts paragraphs and lists automatically.
+- **Automated Web Scraping:** Automatically extracts content from https://www.presight.io/privacy-policy
 - **Semantic File Embedding:** Uses the robust `all-mpnet-base-v2` SentenceTransformer model for highly accurate semantic search.
-- **Gemini Powered Answers:** Uses Google's Gemini API to formulate natural, detailed answers strictly based on the provided website context.
+- **Gemini Powered Answers:** Uses Google's Gemini API to formulate natural, detailed answers strictly based on the privacy policy content.
 - **Beautiful Dark UI:** A modern, glassmorphism-inspired dark theme with responsive design, typing indicators, and smooth animations.
 - **Context Sources:** View the exact text snippets (with similarity scores) that the AI used to generate its answer.
 
@@ -50,11 +50,10 @@ A Flask-based web application that allows you to ask questions about the text co
 2. **Open the App:** Navigate to [http://localhost:5000](http://localhost:5000) in your web browser.
 
 3. **Configure:** 
-   - Enter your target **Website URL** (e.g., a Terms of Service page, a Wikipedia article).
    - Enter your **Gemini API Key**.
-   - Click **Start Chatbot**. The app will scrape the site and build the semantic search index.
+   - Click **Start Chatbot**. The app will scrape the Presight.io Privacy Policy and build the semantic search index.
 
-4. **Chat:** Ask questions! The bot will only answer based on the knowledge found on that specific webpage.
+4. **Chat:** Ask questions about the privacy policy! The bot will answer based on the content from the Presight.io Privacy Policy page.
 
 ## 🛠️ Built With
 

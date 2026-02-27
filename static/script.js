@@ -2,7 +2,7 @@
 const configPanel = document.getElementById('configPanel');
 const configForm = document.getElementById('configForm');
 const configError = document.getElementById('configError');
-const urlInput = document.getElementById('urlInput');
+
 const apiKeyInput = document.getElementById('apiKeyInput');
 const configBtn = document.getElementById('configBtn');
 const configBtnText = document.getElementById('configBtnText');
@@ -32,10 +32,9 @@ function setStatus(state, label) {
 // ─── Config ────────────────────────────────────────────────────────────
 configForm.addEventListener('submit', async (e) => {
     e.preventDefault();
-    const url = urlInput.value.trim();
     const apiKey = apiKeyInput.value.trim();
 
-    if (!url || !apiKey) return;
+    if (!apiKey) return;
 
     configBtn.disabled = true;
     configBtnText.textContent = 'Initializing...';
@@ -47,7 +46,7 @@ configForm.addEventListener('submit', async (e) => {
         const res = await fetch('/api/configure', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ url, api_key: apiKey })
+            body: JSON.stringify({ api_key: apiKey })
         });
         const data = await res.json();
 
@@ -64,7 +63,7 @@ configForm.addEventListener('submit', async (e) => {
         chatInput.focus();
         setStatus('online', 'Online');
 
-        addBotMessage(`✅ **Ready!** Crawled ${data.segments} segments from the provided URL. Ask me anything about the content!`);
+        addBotMessage(`✅ **Ready!** Crawled ${data.segments} segments from the Presight.io Privacy Policy. Ask me anything!`);
     } catch (err) {
         configError.textContent = '⚠️ ' + err.message;
         configError.classList.add('visible');

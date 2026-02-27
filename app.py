@@ -21,8 +21,8 @@ chatbot_instance = None
 
 
 class Chatbot:
-    def __init__(self, api_key, url):
-        self.url = url
+    def __init__(self, api_key):
+        self.url = "https://www.presight.io/privacy-policy"
         self.data = []
         self.ready = False
         self.crawl_data()
@@ -144,17 +144,16 @@ def status():
 def configure():
     global chatbot_instance
     data = request.get_json()
-    url = data.get("url", "").strip()
     api_key = data.get("api_key", "").strip()
 
-    if not url or not api_key:
-        return jsonify({"error": "URL and API Key are required."}), 400
+    if not api_key:
+        return jsonify({"error": "API Key is required."}), 400
 
     try:
-        chatbot_instance = Chatbot(api_key=api_key, url=url)
+        chatbot_instance = Chatbot(api_key=api_key)
         return jsonify({
             "status": "ready",
-            "message": f"Chatbot initialized! Crawled {len(chatbot_instance.data)} segments from the URL.",
+            "message": f"Chatbot initialized! Crawled {len(chatbot_instance.data)} segments from presight.io/privacy-policy.",
             "segments": len(chatbot_instance.data)
         })
     except Exception as e:
