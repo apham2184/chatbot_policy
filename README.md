@@ -1,67 +1,100 @@
 # RAG Chatbot - Presight.io Privacy Policy
 
-A Flask-based web application that allows you to ask questions about the Presight.io Privacy Policy. It works by scraping the privacy policy page, creating semantic embeddings using `sentence-transformers`, and generating accurate responses using Google's **Gemini AI** model (RAG architecture).
+A **FastAPI + Streamlit** web application that allows you to ask questions about the Presight.io Privacy Policy. It works by scraping the privacy policy page, creating semantic embeddings using `sentence-transformers`, and generating accurate responses using Google's **Gemini AI** model (RAG architecture).
 
-## ✨ Features
+## Architecture
 
-- **Automated Web Scraping:** Automatically extracts content from https://www.presight.io/privacy-policy
-- **Semantic File Embedding:** Uses the robust `all-mpnet-base-v2` SentenceTransformer model for highly accurate semantic search.
-- **Gemini Powered Answers:** Uses Google's Gemini API to formulate natural, detailed answers strictly based on the privacy policy content.
-- **Beautiful Dark UI:** A modern, glassmorphism-inspired dark theme with responsive design, typing indicators, and smooth animations.
-- **Context Sources:** View the exact text snippets (with similarity scores) that the AI used to generate its answer.
+```
+chatbot_policy/
+├── backend/
+│   ├── chatbot.py      # Core Chatbot class (crawl, embed, generate)
+│   └── api.py          # FastAPI RESTful API server
+├── frontend/
+│   └── app.py          # Streamlit web UI
+├── config.py           # Shared configuration constants
+├── requirements.txt
+└── README.md
+```
 
-## 🚀 Setup & Installation
+| Layer | Technology | Port |
+|-------|-----------|------|
+| Backend API | FastAPI + Uvicorn | `8000` |
+| Frontend UI | Streamlit | `8501` |
+
+## Features
+
+- **RESTful API**: Clean FastAPI backend with auto-generated Swagger docs (`/docs`)
+- **Streamlit UI**: Modern chat interface with sidebar configuration
+- **Automated Web Scraping:** Extracts content from https://www.presight.io/privacy-policy
+- **Semantic Embedding:** Uses `all-mpnet-base-v2` SentenceTransformer model
+- **Gemini Powered Answers:** Google Gemini API for natural, detailed answers
+- **Context Sources:** View exact text snippets with similarity scores
+
+## Setup & Installation
 
 **Prerequisites:**
-- Python 3.8+
-- An active Internet connection
-- A Google Gemini API Key. Get one [here](https://aistudio.google.com/app/apikey).
+- Python 3.10+
+- A Google Gemini API Key — [Get one here](https://aistudio.google.com/app/apikey)
 
-1. **Clone or Download the repository.**
-
-2. **Create a virtual environment (Recommended):**
+1. **Clone the repository:**
    ```bash
-   python -m venv .venv
+   git clone https://github.com/apham2184/chatbot_policy.git
+   cd chatbot_policy
    ```
 
-3. **Activate the virtual environment:**
-   - On Windows:
-     ```bash
-     .\.venv\Scripts\activate
-     ```
-   - On Mac/Linux:
-     ```bash
-     source .venv/bin/activate
-     ```
+2. **Create & activate a virtual environment:**
+   ```bash
+   python -m venv .venv
+   # Windows
+   .\.venv\Scripts\activate
+   # Mac/Linux
+   source .venv/bin/activate
+   ```
 
-4. **Install dependencies:**
+3. **Install dependencies:**
    ```bash
    pip install -r requirements.txt
    ```
-   *(Note: The first run might take a few moments to download the SentenceTransformer model ~420MB).*
 
-## 💻 Usage
+## Usage
 
-1. **Start the Flask Server:**
-   ```bash
-   python app.py
-   ```
+You need to run **two servers** — the backend API and the Streamlit frontend.
 
-2. **Open the App:** Navigate to [http://localhost:5000](http://localhost:5000) in your web browser.
+### 1. Start the Backend API
+```bash
+python -m uvicorn backend.api:app --host 0.0.0.0 --port 8000 --reload
+```
 
-3. **Configure:** 
-   - Enter your **Gemini API Key**.
-   - Click **Start Chatbot**. The app will scrape the Presight.io Privacy Policy and build the semantic search index.
+API docs available at: http://localhost:8000/docs
 
-4. **Chat:** Ask questions about the privacy policy! The bot will answer based on the content from the Presight.io Privacy Policy page.
+### 2. Start the Streamlit Frontend
+```bash
+streamlit run frontend/app.py
+```
 
-## 🛠️ Built With
+Open http://localhost:8501 in your browser.
 
-- **Backend:** Flask, Python
+### 3. Chat!
+1. Enter your **Gemini API Key** in the sidebar
+2. Click ** Start**
+3. Ask questions about the privacy policy
+
+## 🔌 API Endpoints
+
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| `GET` | `/api/health` | Health check |
+| `GET` | `/api/status` | Chatbot status |
+| `POST` | `/api/configure` | Initialize with API key |
+| `POST` | `/api/chat` | Send a question |
+
+## Built With
+
+- **Backend:** FastAPI, Uvicorn, Pydantic
+- **Frontend:** Streamlit
 - **AI / ML:** `google-generativeai`, `sentence-transformers`, `scikit-learn`, `numpy`
 - **Web Scraping:** `beautifulsoup4`, `requests`
-- **Frontend:** HTML5, CSS3 (Vanilla + CSS Variables), Vanilla JavaScript
 
-## 📝 License
+## License
 
 This project is open-source and available under the MIT License.
